@@ -5,10 +5,10 @@ import './App.css'
 function App() {
 
   const [rates, setRates] = useState([])
-
   const [fromCurrency, setFromCurrency] = useState('')
   const [toCurrency, setToCurrency] = useState('')
   const [rate, setRate] = useState('')
+  const [editingId, setEditingId] = useState(null)
 
   // Fetch Rates
   const fetchRates = () => {
@@ -50,6 +50,31 @@ function App() {
       .catch(error => console.error(error))
   }
 
+  // Edit Rate
+  const editRate = (rate) => {
+    setFromCurrency(rate.fromCurrency)
+    setToCurrency(rate.toCurrency)
+    setRate(rate.rate)
+    setEditingId(rate.id)
+  }
+
+  // Update Rate
+  const updateRate = () => {
+    axios.put(`http://localhost:8080/rates/${editingId}`, {
+      fromCurrency,
+      toCurrency,
+      rate
+    })
+    .then(() => {
+      fetchRates()
+      setFromCurrency('')
+      setToCurrency('')
+      setRate('')
+      setEditingId(null)
+    })
+    .catch(error => console.error(error))
+  }
+
   return (
     <div className="container">
       <h1 className="title">Forex Rates</h1>
@@ -77,9 +102,17 @@ function App() {
           onChange={(e) => setRate(e.target.value)}
         />
 
-        <button onClick={addRate}>
-          Add Rate
-        </button>
+        {
+          editingId ? (
+            <button onClick={updateRate}>
+              Update Rate
+            </button>
+          ) : (
+            <button onClick={addRate}>
+              Add Rate
+            </button>
+          )
+        }
       </div>
 
       {/* Table */}
@@ -100,6 +133,12 @@ function App() {
               <td>{rate.fromCurrency} - {rate.toCurrency}</td>
               <td>{rate.rate}</td>
               <td>
+                <button 
+                  className="edit-btn"
+                  onClick={() => editRate(rate)}
+                >
+                  Edit
+                </button>
                 <button 
                   className="delete-btn"
                   onClick={() => deleteRate(rate.id)}
