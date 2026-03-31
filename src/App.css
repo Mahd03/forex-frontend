@@ -7,6 +7,56 @@
   margin-bottom: 20px;
 }
 
+.converter-card {
+  padding: 20px;
+  border-radius: 8px;
+  background: #1e1e2f;
+  margin-bottom: 25px;
+}
+
+.converter-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center; /* Center the row */
+  flex-wrap: wrap; /* Make responsive on smaller screens */
+  margin-top: 10px;
+}
+
+.converter-row input,
+.converter-row select {
+  padding: 8px;
+}
+
+.swap-btn {
+  padding: 8px 12px;
+  background-color: #ff9800;
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.swap-btn:hover {
+  background-color: #fb8c00;
+}
+
+.converter-card button {
+  padding: 8px 15px;
+  background-color: #673ab7;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.converter-card button:hover {
+  background-color: #5e35b1;
+}
+
+.result {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
 .form {
   margin-bottom: 20px;
 }
